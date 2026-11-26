@@ -25,12 +25,12 @@
   "license": "MIT",
   "dependencies": {
     "@eslint-sukka/shared": "workspace:*",
-    "@eslint/css-tree": "^4.1.2",
-    "eslint-plugin-sukka": "^10.5.0"
+    "@eslint/css-tree": "^4.1.4",
+    "eslint-plugin-sukka": "^10.5.1"
   },
   "devDependencies": {
     "@eslint-sukka/rollup-config": "workspace:*",
-    "@masknet/eslint-plugin": "^0.5.5",
+    "@masknet/eslint-plugin": "^0.5.6",
     "eslint-plugin-unicorn": "^79.0.0"
   },
   "peerDependencies": {
