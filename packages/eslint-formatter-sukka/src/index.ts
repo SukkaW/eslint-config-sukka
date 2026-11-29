@@ -3,10 +3,9 @@ import path from 'node:path';
 
 import picocolors from 'picocolors';
 import fastStringWidth from 'fast-string-width';
-import supportsHyperlinks from 'supports-hyperlinks';
+import { hyperlink, supportsHyperlinks } from 'clickable-path';
 import terminalSize from 'terminal-size';
 
-import { link, iTermSetCwd } from './ansi-escape';
 import { isCI } from 'ci-info';
 
 import type { ESLint, Linter } from 'eslint';
@@ -106,13 +105,13 @@ if (process.env.GNOME_TERMINAL_SCREEN) {
   renderHeader = (header, position) => {
     const fileUrl = pathToFileURL(header.filePath, {});
     fileUrl.hostname = osHostname();
-    return link(header.relativeFilePath, fileUrl.href) + position;
+    return hyperlink(header.relativeFilePath, fileUrl.href, { enabled: true }) + position;
   };
 } else {
   renderHeader = (header, position) => picocolors.underline(header.relativeFilePath) + position;
 }
 
-const hasHyperlink = !isCI && supportsHyperlinks.stdout && supportsHyperlinks.stderr;
+const hasHyperlink = !isCI && supportsHyperlinks(process.stdout) && supportsHyperlinks(process.stderr);
 
 // Pre-determine ruleId render method (based on hyperlinks support), to avoid `if` in the loop
 let renderRuleId: (ruleId: string, data: ESLint.LintResultData) => string;
@@ -121,7 +120,7 @@ if (hasHyperlink) {
     if ('rulesMeta' in data && ruleId in data.rulesMeta) {
       const ruleUrl = data.rulesMeta[ruleId].docs?.url;
       if (ruleUrl) {
-        return link(picocolors.dim(ruleId), ruleUrl);
+        return hyperlink(picocolors.dim(ruleId), ruleUrl, { enabled: true });
       }
     }
 
@@ -281,7 +280,7 @@ const pretty: ESLint.FormatterFunction = (results, data): string => {
 
   if (!isCI && process.stdout.isTTY && process.env.TERM_PROGRAM === 'iTerm.app') {
     // Make relative paths Command-clickable in iTerm
-    output += iTermSetCwd();
+    output += `\u{1B}]50;CurrentDir=${process.cwd()}\u{7}`;
   }
 
   // Since we already know `showLineNumbers` at this point, we can avoid `if` in the loop
