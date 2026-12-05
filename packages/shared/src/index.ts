@@ -37,8 +37,8 @@ export const packageResolver = {
 
 export function isPackageExists(pkg: string, parent = process.cwd()) {
   if (builtins.has(pkg)) return true;
-  const result = packageResolver.sync(parent, pkg);
-  return result.path != null;
+  return packageResolver.sync(parent, pkg).path != null
+    || packageResolver.sync(parent, `${pkg}/package.json`).path != null;
 }
 
 export * as globals from './globals';
