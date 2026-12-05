@@ -91,7 +91,10 @@ function config<T extends object>(options: SharedOptions<T> | undefined | boolea
   return rest as T;
 }
 
-const isPackageExists = (pkg: string) => _isPackageExists(pkg, typeof __dirname === 'string' ? __dirname : import.meta.dirname);
+function isPackageExists(pkg: string) {
+  return _isPackageExists(pkg)
+    || _isPackageExists(pkg, typeof __dirname === 'string' ? __dirname : import.meta.dirname);
+}
 
 export async function sukka(options?: ESLintSukkaOptions, ...userConfig: FlatESLintConfigItem[]): Promise<FlatESLintConfigItem[]> {
   const start = Date.now();
