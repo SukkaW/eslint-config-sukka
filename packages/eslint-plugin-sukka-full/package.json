@@ -25,7 +25,7 @@
   "license": "MIT",
   "dependencies": {
     "@eslint-sukka/shared": "workspace:*",
-    "@eslint/css-tree": "^4.1.4",
+    "@eslint/css-tree": "^4.1.5",
     "eslint-plugin-sukka": "^10.5.1"
   },
   "devDependencies": {
