@@ -580,6 +580,26 @@ export async function javascript(options: OptionsJavaScript = {}): Promise<FlatE
         'antfu/top-level-function': 'warn'
       }
     }, files),
+    {
+      name: '@eslint-sukka/js cjs',
+      files: ['**/*.cjs'],
+      languageOptions: {
+        sourceType: 'commonjs',
+        parserOptions: {
+          sourceType: 'commonjs'
+        }
+      }
+    },
+    {
+      name: '@eslint-sukka/js mjs',
+      files: ['**/*.mjs'],
+      languageOptions: {
+        sourceType: 'module',
+        parserOptions: {
+          sourceType: 'module'
+        }
+      }
+    },
     withFiles(UNSAFE_excludeJsonYamlFiles(eslint_plugin_sukka.configs.recommended_unicorn), files),
     // As one of the maintainer of eslint-plugin-import-x, I know how rule works. JSON/YAML won't have import syntax
     withFiles(UNSAFE_excludeJsonYamlFiles({
