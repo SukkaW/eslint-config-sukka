@@ -437,6 +437,12 @@ import prefer_short_escape_sequences from 'eslint-plugin-unicorn/rules/prefer-sh
 // @ts-expect-error - eslint-plugin-unicorn does not have types
 import prefer_escaped_irregular_whitespace from 'eslint-plugin-unicorn/rules/prefer-escaped-irregular-whitespace.js';
 
+// v78: skipped (no-unnecessary-default-arguments, no-repeated-call-wrappers)
+// v79: no new rules
+// v80 new rules (skipped: prefer-options-parameter, prefer-regexp-exec)
+// @ts-expect-error - eslint-plugin-unicorn does not have types
+import require_spread_parentheses from 'eslint-plugin-unicorn/rules/require-spread-parentheses.js';
+
 // @ts-expect-error - eslint-plugin-unicorn does not have types
 import { toEslintRules as loadUnicorns } from 'eslint-plugin-unicorn/rules/rule/index.js';
 import type { ESLint, Linter } from 'eslint';
@@ -775,7 +781,9 @@ const plugin = {
         }],
         'sukka/unicorn/no-unnecessary-nested-ternary': 'error',
         'sukka/unicorn/no-unreadable-object-destructuring': 'error',
-        'sukka/unicorn/consistent-compound-words': 'warn'
+        'sukka/unicorn/consistent-compound-words': 'warn',
+        // v80 new rules
+        'sukka/unicorn/require-spread-parentheses': 'error'
       }
     },
     recommended_extra_with_typed_lint: {
@@ -1039,7 +1047,9 @@ const plugin = {
       'unicorn/require-text-decoder-streaming': require_text_decoder_streaming,
       'unicorn/prefer-literal-ascii': prefer_literal_ascii,
       'unicorn/prefer-short-escape-sequences': prefer_short_escape_sequences,
-      'unicorn/prefer-escaped-irregular-whitespace': prefer_escaped_irregular_whitespace
+      'unicorn/prefer-escaped-irregular-whitespace': prefer_escaped_irregular_whitespace,
+      // v80 new rules
+      'unicorn/require-spread-parentheses': require_spread_parentheses
     })
   )
 } as ESLint.Plugin & {
