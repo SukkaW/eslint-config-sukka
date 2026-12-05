@@ -73,6 +73,9 @@ export function stylistic({ ts, react }: OptionsStylistic): FlatESLintConfigItem
         // https://eslint.style/rules/js/yield-star-spacing
         '@stylistic/yield-star-spacing': ['error', 'before'],
 
+        // Deferred migration to `@stylistic/list-style` until spacing and per-item line breaks can be decoupled:
+        // https://github.com/eslint-stylistic/eslint-stylistic/issues/1354
+
         // enforce line breaks after opening and before closing array brackets
         // https://eslint.org/docs/rules/array-bracket-newline
         '@stylistic/array-bracket-newline': ['error', 'consistent'], // object option alternative: { multiline: true, minItems: 3 }
@@ -429,10 +432,6 @@ export function stylistic({ ts, react }: OptionsStylistic): FlatESLintConfigItem
           // Enforce spacing around jsx equals signs
           // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-equals-spacing.md
           '@stylistic/jsx-equals-spacing': ['error', 'never'],
-          // Enforce JSX indentation
-          // https://github.com/eslint-stylistic/eslint-stylistic/pull/413
-          // `@stylistic/jsx-indent` is replaced by `@stylistic/js/indent`
-          '@stylistic/jsx-indent': 'off',
 
           // https://eslint.style/rules/jsx/jsx-child-element-spacing
           '@stylistic/jsx-child-element-spacing': 'error',
@@ -463,7 +462,13 @@ export function stylistic({ ts, react }: OptionsStylistic): FlatESLintConfigItem
           '@stylistic/jsx-curly-newline': ['error', {
             multiline: 'consistent',
             singleline: 'consistent'
-          }]
+          }],
+
+          // https://eslint.style/rules/jsx-shorthand-boolean
+          '@stylistic/jsx-shorthand-boolean': 'error',
+
+          // https://eslint.style/rules/jsx-shorthand-fragment
+          '@stylistic/jsx-shorthand-fragment': 'error'
         })
         : {}
     )

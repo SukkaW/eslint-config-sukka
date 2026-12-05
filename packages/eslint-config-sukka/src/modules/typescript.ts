@@ -337,7 +337,7 @@ export function typescript(options: OptionsTypeScriptWithInternalOptions): FlatE
             // so overloaded constructors (multiple leading construct signatures) are allowed.
             message: 'Construct signature should be first',
             selector:
-        'TSInterfaceBody > :not(TSConstructSignatureDeclaration) ~ TSConstructSignatureDeclaration'
+              'TSInterfaceBody > :not(TSConstructSignatureDeclaration) ~ TSConstructSignatureDeclaration'
           },
           {
             // https://github.com/iliubinskii/eslint-plugin-misc/blob/cebe0eb0bbc171e08684c4e9f1a0249c6bd6c9f7/src/core/sort-call-signature.ts

@@ -815,7 +815,15 @@ const plugin = {
         get sukka() {
           return plugin;
         }
-      }
+      },
+      rules: Object.assign(
+        collectRules(eslint_plugin_sukka.configs!.recommended_react),
+        // superseded by `@stylistic/jsx-shorthand-boolean` and `@stylistic/jsx-shorthand-fragment`
+        {
+          'sukka/jsx-shorthand-boolean': 'off',
+          'sukka/jsx-shorthand-fragment': 'off'
+        }
+      )
     }
   },
   rules: Object.assign<any, unknown, unknown>(

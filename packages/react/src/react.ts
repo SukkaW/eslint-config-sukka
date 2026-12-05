@@ -204,7 +204,7 @@ export function react({
         // Enforce boolean attributes notation in JSX
         // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/jsx-boolean-value.md
         // 'react/jsx-boolean-value': 'off',
-        // Removed from @eslint-react v4, re-implemented via eslint-plugin-sukka
+        // Removed from @eslint-react v4, handled by @stylistic/jsx-shorthand-boolean
 
         // Prevent void DOM elements from receiving children
         // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/void-dom-elements-no-children.md
@@ -218,7 +218,7 @@ export function react({
         // Enforce shorthand or standard form for React fragments
         // https://github.com/jsx-eslint/eslint-plugin-react/blob/bc976b837abeab1dffd90ac6168b746a83fc83cc/docs/rules/jsx-fragments.md
         // 'react/jsx-fragments': 'off',
-        // Removed from @eslint-react v4, re-implemented via eslint-plugin-sukka
+        // Removed from @eslint-react v4, handled by @stylistic/jsx-shorthand-fragment
 
         // 'react/jsx-key': 'off', // ['warn', { checkFragmentShorthand: true, checkKeyMustBeforeSpread: true, warnOnDuplicates: true }],
         '@eslint-react/no-missing-key': 'error',
