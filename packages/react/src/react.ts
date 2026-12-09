@@ -342,7 +342,7 @@ export function react({
         eslint_plugin_react_refresh.configs.next({
           allowConstantExport
         }),
-        nextjs
+        nextjs === true ? files : nextjs
       )
     );
   } else if (remix) {
@@ -358,14 +358,17 @@ export function react({
           ],
           allowConstantExport
         }),
-        remix
+        remix === true ? files : remix
       )
     );
   } else {
     results.push(
-      eslint_plugin_react_refresh.configs.recommended({
-        allowConstantExport
-      })
+      withFiles(
+        eslint_plugin_react_refresh.configs.recommended({
+          allowConstantExport
+        }),
+        files
+      )
     );
   };
 
