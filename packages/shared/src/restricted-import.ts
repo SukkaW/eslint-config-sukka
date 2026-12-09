@@ -50,8 +50,7 @@ export const BETTER_ALTERNATIVES = Object.entries({
   'escape-goat': npm('fast-escape-html'),
   'lodash.escape': npm('fast-escape-html'),
   // React i18n
-  'next-intl': 'https://github.com/QuiiBz/next-international',
-  'next-i18next': 'https://github.com/QuiiBz/next-international',
+  'next-i18next': npm('next-intl'),
   // React Virtual Scroll
   'react-virtuoso': npm('virtua'),
   '@tanstack/react-virtual': npm('virtua'),
