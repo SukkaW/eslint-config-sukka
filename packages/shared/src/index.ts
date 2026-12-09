@@ -56,9 +56,9 @@ export function asFlatConfig(config: unknown): FlatESLintConfigItem {
   return config as FlatESLintConfigItem;
 }
 
-export function withFiles(configs: FlatESLintConfigItem, files: string | string[] | undefined | null | true): FlatESLintConfigItem;
-export function withFiles(configs: FlatESLintConfigItem[], files: string | string[] | undefined | null | true): FlatESLintConfigItem[];
-export function withFiles(configs: FlatESLintConfigItem | FlatESLintConfigItem[], files: string | string[] | undefined | null | true) {
+export function withFiles(configs: FlatESLintConfigItem, files: string | FlatESLintConfigItem['files'] | null | true): FlatESLintConfigItem;
+export function withFiles(configs: FlatESLintConfigItem[], files: string | FlatESLintConfigItem['files'] | null | true): FlatESLintConfigItem[];
+export function withFiles(configs: FlatESLintConfigItem | FlatESLintConfigItem[], files: string | FlatESLintConfigItem['files'] | null | true) {
   if (files === true || files == null) {
     return configs;
   }

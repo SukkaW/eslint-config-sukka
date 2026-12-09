@@ -1,6 +1,6 @@
 import type { FlatESLintConfigItem } from '@eslint-sukka/shared';
 
-import { RESTRICTED_IMPORT_NODE_REQUIRE, getPackageJson, globals, UNSAFE_excludeJsonYamlFiles } from '@eslint-sukka/shared';
+import { RESTRICTED_IMPORT_NODE_REQUIRE, getPackageJson, globals, UNSAFE_excludeJsonYamlFiles, withFiles } from '@eslint-sukka/shared';
 
 import eslint_plugin_sukka from '@eslint-sukka/eslint-plugin-sukka-full';
 import eslint_plugin_n from 'eslint-plugin-n';
@@ -17,7 +17,7 @@ export function node(options: OptionsNode = {}): FlatESLintConfigItem[] {
   const isModule = options.module ?? (getPackageJson()?.type === 'module');
 
   // this is safe because Node.js specific rules should not apply to JSON/YAML files
-  const configs: FlatESLintConfigItem[] = UNSAFE_excludeJsonYamlFiles([
+  const configs: FlatESLintConfigItem[] = withFiles(UNSAFE_excludeJsonYamlFiles([
     eslint_plugin_sukka.configs.node,
     {
       name: '@eslint-sukka/node base',
@@ -89,17 +89,17 @@ export function node(options: OptionsNode = {}): FlatESLintConfigItem[] {
         globals: globals.node
       }
     }
-  ]);
+  ]), options.files);
 
   if (options.strict !== false) {
-    configs.push({
+    configs.push(UNSAFE_excludeJsonYamlFiles({
       name: '@eslint-sukka/node use strict',
       files: options.files ?? (isModule ? ['*.cjs', '.*.cjs'] : ['*.cjs', '.*.cjs', '*.js', '.*.js']),
       rules: {
         // enable strict mode for cjs
         strict: ['warn', 'global']
       }
-    });
+    }));
   }
 
   return configs;
