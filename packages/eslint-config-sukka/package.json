@@ -36,12 +36,12 @@
     "@eslint-sukka/shared": "workspace:*",
     "@eslint/config-helpers": "^0.7.0",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
-    "@typescript-eslint/parser": "^8.75.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "ci-info": "^4.5.0",
     "defu": "^6.1.7",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "eslint-plugin-import-x": "^4.19.0",
+    "eslint-plugin-import-x": "^4.20.3",
     "eslint-plugin-jsonc": "^3.4.2",
     "eslint-plugin-promise": "^7.3.0",
     "eslint-plugin-regexp": "^3.3.3",
@@ -50,7 +50,7 @@
     "foxts": "^5.9.2",
     "jsonc-eslint-parser": "^3.3.2",
     "picocolors": "^1.1.1",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.76.0"
   },
   "devDependencies": {
     "@antfu/install-pkg": "^2.1.0",

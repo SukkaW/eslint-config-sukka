@@ -1,4 +1,4 @@
-import { collectRules, constants, memo, packageResolver, RESTRICTED_SYNTAX, RESTRICTED_IMPORT, withFiles, asPlugin, asFlatConfig } from '@eslint-sukka/shared';
+import { collectRules, constants, memo, RESTRICTED_SYNTAX, RESTRICTED_IMPORT, withFiles, asPlugin, asFlatConfig } from '@eslint-sukka/shared';
 
 import { generated_typescript_overrides } from './_generated_typescript_overrides';
 
@@ -16,7 +16,6 @@ import eslint_plugin_import_x from 'eslint-plugin-import-x';
 import process from 'node:process';
 
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
-import { nullthrow } from 'foxts/guard';
 
 export interface OptionsTypeScript {
   allowJs?: boolean,
@@ -51,14 +50,6 @@ export function typescript(options: OptionsTypeScriptWithInternalOptions): FlatE
       'webpack.config.ts'
     ]
   } = options;
-
-  const baseUrl = typeof __dirname === 'string' ? __dirname : import.meta.dirname;
-
-  const resolved = packageResolver.sync(baseUrl, '@typescript-eslint/parser');
-  const typescriptEslintParserPath = nullthrow(
-    resolved.path,
-    '[eslint-config-sukka#ts] Expect @typescript-eslint/parser to exist'
-  );
 
   const files = [
     constants.GLOB_TS,
@@ -117,9 +108,12 @@ export function typescript(options: OptionsTypeScriptWithInternalOptions): FlatE
         'import-x/resolver-next': [
           createTypeScriptImportResolver()
         ],
-        'import-x/parsers': {
-          [typescriptEslintParserPath]: typescriptExtensions
-        }
+        'import-x/parsers-next': [
+          {
+            parser: typescript_eslint_parser,
+            extensions: typescriptExtensions
+          }
+        ]
       },
       rules: {
         // overwritten eslint:recommended
