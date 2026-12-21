@@ -142,5 +142,9 @@ export const RESTRICTED_SYNTAX = [
   {
     selector: 'ImportDeclaration[source.value="foxact/use-abortable-effect"] > ImportSpecifier[imported.name="useEffect"][local.name="useAbortableEffect"]',
     message: 'Use the useEffect named import without renaming it'
+  },
+  {
+    selector: 'CallExpression[callee.type="MemberExpression"]:matches([callee.computed=false][callee.property.name=/^(?:then|catch|finally)$/], [callee.computed=true][callee.property.type="Literal"][callee.property.value=/^(?:then|catch|finally)$/]) > :matches(ArrowFunctionExpression, FunctionExpression)[async=true]',
+    message: 'Do not pass an async callback to .then()/.catch()/.finally(). Make the enclosing function async and await the promise directly (using try/catch/finally as needed); if the enclosing scope cannot be async, prefer an async IIFE with explicit error handling (avoid discarding rejections with void) or return the promise from a non-async callback.'
   }
 ];
