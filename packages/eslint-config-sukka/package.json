@@ -41,7 +41,7 @@
     "ci-info": "^4.5.0",
     "defu": "^6.1.7",
     "eslint-import-resolver-typescript": "^4.4.6",
-    "eslint-plugin-import-x": "^4.20.3",
+    "eslint-plugin-import-x": "^4.20.4",
     "eslint-plugin-jsonc": "^3.4.2",
     "eslint-plugin-promise": "^7.3.0",
     "eslint-plugin-regexp": "^3.3.3",

@@ -443,6 +443,20 @@ import prefer_escaped_irregular_whitespace from 'eslint-plugin-unicorn/rules/pre
 // @ts-expect-error - eslint-plugin-unicorn does not have types
 import require_spread_parentheses from 'eslint-plugin-unicorn/rules/require-spread-parentheses.js';
 
+// v81 new rules (skipped: no-magic-escape-sequences)
+// @ts-expect-error - eslint-plugin-unicorn does not have types
+import no_adjacent_block_comments from 'eslint-plugin-unicorn/rules/no-adjacent-block-comments.js';
+// @ts-expect-error - eslint-plugin-unicorn does not have types
+import no_caught_error_message_rewrite from 'eslint-plugin-unicorn/rules/no-caught-error-message-rewrite.js';
+// @ts-expect-error - eslint-plugin-unicorn does not have types
+import no_two_element_array_literal_loop from 'eslint-plugin-unicorn/rules/no-two-element-array-literal-loop.js';
+// @ts-expect-error - eslint-plugin-unicorn does not have types
+import prefer_map_get from 'eslint-plugin-unicorn/rules/prefer-map-get.js';
+// @ts-expect-error - eslint-plugin-unicorn does not have types
+import prefer_named_character_references from 'eslint-plugin-unicorn/rules/prefer-named-character-references.js';
+// @ts-expect-error - eslint-plugin-unicorn does not have types
+import prefer_string_coercion from 'eslint-plugin-unicorn/rules/prefer-string-coercion.js';
+
 // @ts-expect-error - eslint-plugin-unicorn does not have types
 import { toEslintRules as loadUnicorns } from 'eslint-plugin-unicorn/rules/rule/index.js';
 import type { ESLint, Linter } from 'eslint';
@@ -556,7 +570,7 @@ const plugin = {
         'sukka/unicorn/prefer-single-call': 'warn',
         'sukka/unicorn/no-static-only-class': 'warn',
         'sukka/unicorn/no-unreadable-array-destructuring': 'error',
-        'sukka/unicorn/no-useless-spread': 'error',
+        'sukka/unicorn/no-useless-spread': ['error', { checkConditionalPushSpreads: true }],
         'sukka/unicorn/no-useless-switch-case': 'warn',
         'sukka/unicorn/no-useless-undefined': ['error', { checkArguments: false }],
         'sukka/unicorn/numeric-separators-style': [
@@ -754,7 +768,13 @@ const plugin = {
         'sukka/unicorn/require-text-decoder-streaming': 'error',
         'sukka/unicorn/prefer-literal-ascii': 'warn',
         'sukka/unicorn/prefer-short-escape-sequences': 'warn',
-        'sukka/unicorn/prefer-escaped-irregular-whitespace': 'warn'
+        'sukka/unicorn/prefer-escaped-irregular-whitespace': 'warn',
+
+        // v81 new rules
+        'sukka/unicorn/no-caught-error-message-rewrite': 'warn',
+        'sukka/unicorn/no-two-element-array-literal-loop': 'warn',
+        'sukka/unicorn/prefer-named-character-references': 'warn',
+        'sukka/unicorn/prefer-string-coercion': 'warn'
       }
     },
     stylistic_unicorn: {
@@ -783,7 +803,9 @@ const plugin = {
         'sukka/unicorn/no-unreadable-object-destructuring': 'error',
         'sukka/unicorn/consistent-compound-words': 'warn',
         // v80 new rules
-        'sukka/unicorn/require-spread-parentheses': 'error'
+        'sukka/unicorn/require-spread-parentheses': 'error',
+        // v81 new rules
+        'sukka/unicorn/no-adjacent-block-comments': 'error'
       }
     },
     recommended_extra_with_typed_lint: {
@@ -804,7 +826,8 @@ const plugin = {
           'sukka/require-project-reference': 'off',
           'sukka/no-default-error': 'off',
 
-          'sukka/unicorn/consistent-tuple-labels': 'warn'
+          'sukka/unicorn/consistent-tuple-labels': 'warn',
+          'sukka/unicorn/prefer-map-get': 'warn'
         },
         collectRules(eslint_plugin_sukka.configs!.recommended_extra_with_typed_lint)
       )
@@ -1057,7 +1080,14 @@ const plugin = {
       'unicorn/prefer-short-escape-sequences': prefer_short_escape_sequences,
       'unicorn/prefer-escaped-irregular-whitespace': prefer_escaped_irregular_whitespace,
       // v80 new rules
-      'unicorn/require-spread-parentheses': require_spread_parentheses
+      'unicorn/require-spread-parentheses': require_spread_parentheses,
+      // v81 new rules
+      'unicorn/no-adjacent-block-comments': no_adjacent_block_comments,
+      'unicorn/no-caught-error-message-rewrite': no_caught_error_message_rewrite,
+      'unicorn/no-two-element-array-literal-loop': no_two_element_array_literal_loop,
+      'unicorn/prefer-map-get': prefer_map_get,
+      'unicorn/prefer-named-character-references': prefer_named_character_references,
+      'unicorn/prefer-string-coercion': prefer_string_coercion
     })
   )
 } as ESLint.Plugin & {
