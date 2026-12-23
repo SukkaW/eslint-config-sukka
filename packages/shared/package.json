@@ -32,13 +32,13 @@
   "license": "MIT",
   "dependencies": {
     "@package-json/types": "^0.0.13",
-    "@typescript-eslint/utils": "^8.76.0",
+    "@typescript-eslint/utils": "^8.77.0",
     "enhanced-resolve": "^5.27.3",
     "foxts": "^5.9.2"
   },
   "devDependencies": {
     "@eslint-sukka/rollup-config": "workspace:*",
-    "globals": "^17.15.0"
+    "globals": "^17.15.1"
   },
   "peerDependencies": {
     "eslint": "*"
