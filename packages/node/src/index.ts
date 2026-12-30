@@ -17,7 +17,7 @@ export function node(options: OptionsNode = {}): FlatESLintConfigItem[] {
   const isModule = options.module ?? (getPackageJson()?.type === 'module');
 
   // this is safe because Node.js specific rules should not apply to JSON/YAML files
-  const configs: FlatESLintConfigItem[] = withFiles(UNSAFE_excludeJsonYamlFiles([
+  const configs = withFiles(UNSAFE_excludeJsonYamlFiles([
     eslint_plugin_sukka.configs.node,
     {
       name: '@eslint-sukka/node base',

@@ -176,7 +176,7 @@ export function typescript(options: OptionsTypeScriptWithInternalOptions): FlatE
         '@typescript-eslint/await-thenable': ['error', { allowMixedPromiseArrays: true }],
         '@typescript-eslint/no-for-in-array': 'error',
         '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: false }],
-        '@typescript-eslint/no-unnecessary-type-assertion': 'error',
+        '@typescript-eslint/no-unnecessary-type-assertion': ['error', { checkLiteralConstAssertions: true }],
         '@typescript-eslint/restrict-template-expressions': [
           'error',
           { allowNumber: true, allowAny: true, allowBoolean: true, allowNever: true }
@@ -214,7 +214,7 @@ export function typescript(options: OptionsTypeScriptWithInternalOptions): FlatE
         '@typescript-eslint/prefer-literal-enum-member': ['error', { allowBitwiseExpressions: true }],
         '@typescript-eslint/prefer-nullish-coalescing': 'off',
         '@typescript-eslint/prefer-return-this-type': 'error',
-        '@typescript-eslint/prefer-optional-chain': 'error',
+        '@typescript-eslint/prefer-optional-chain': ['error', { checkIfStatements: true }],
         '@typescript-eslint/prefer-reduce-type-parameter': 'error',
         '@typescript-eslint/unified-signatures': ['error', { ignoreDifferentlyNamedParameters: true }],
         '@typescript-eslint/prefer-for-of': 'off',
@@ -291,6 +291,8 @@ export function typescript(options: OptionsTypeScriptWithInternalOptions): FlatE
         '@typescript-eslint/class-literal-property-style': 'error',
         '@typescript-eslint/no-useless-default-assignment': 'warn',
         '@typescript-eslint/no-unsafe-enum-assignment': 'error',
+        '@typescript-eslint/no-unsafe-never': 'error',
+        '@typescript-eslint/no-unnecessary-type-annotations': 'error',
 
         '@typescript-eslint/class-methods-use-this': [
           'error',
@@ -303,16 +305,6 @@ export function typescript(options: OptionsTypeScriptWithInternalOptions): FlatE
         'no-restricted-syntax': [
           'error',
           ...RESTRICTED_SYNTAX,
-          {
-            // https://github.com/iliubinskii/eslint-plugin-misc/blob/cebe0eb0bbc171e08684c4e9f1a0249c6bd6c9f7/src/core/no-unnecessary-as-const.ts
-            message: 'Unnecessary "as const"',
-            selector: 'VariableDeclarator > TSAsExpression[expression.properties.length=0] > TSTypeReference > Identifier[name=const]'
-          },
-          {
-            // https://github.com/iliubinskii/eslint-plugin-misc/blob/cebe0eb0bbc171e08684c4e9f1a0249c6bd6c9f7/src/core/no-unnecessary-as-const.ts
-            message: 'Unnecessary "as const"',
-            selector: 'VariableDeclarator[id.typeAnnotation] > TSAsExpression > TSTypeReference > Identifier[name=const]'
-          },
           {
             // https://github.com/iliubinskii/eslint-plugin-misc/blob/cebe0eb0bbc171e08684c4e9f1a0249c6bd6c9f7/src/typescript/require-this-void.ts
             message: 'Static class methods requires "this: void", or change to arrow function',

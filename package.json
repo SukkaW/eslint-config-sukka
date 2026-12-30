@@ -29,11 +29,11 @@
     "eslint": "^10.17.0",
     "eslint-config-sukka": "workspace:*",
     "eslint-formatter-sukka": "workspace:*",
-    "foxts": "^5.9.2",
+    "foxts": "^5.10.0",
     "rollup": "^4.71.1",
     "stringify-object": "5.0.0",
     "ts-dedent": "^2.3.0",
-    "turbo": "^2.11.17",
+    "turbo": "^2.11.18",
     "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@11.29.1"

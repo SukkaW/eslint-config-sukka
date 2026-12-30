@@ -42,7 +42,7 @@ interface RollupConfigPlugin {
   replace?: RollupReplaceOptions
 }
 
-const manualChunks: GetManualChunk = (id: string, { getModuleInfo }) => {
+const manualChunks: GetManualChunk = (id, { getModuleInfo }) => {
   if (id.includes('node_modules')) {
     const info = getModuleInfo(id);
 
